@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корпус Истребителей Демонов</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Светлая тема (по умолчанию) */
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --primary-gray: #f5f5f5;
+            --secondary-gray: #e0e0e0;
+            --accent-gray: #9e9e9e;
+            --card-bg: #f9f9f9;
+            --header-bg: #ffffff;
+            --footer-bg: #f5f5f5;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --border-color: #e0e0e0;
+            --breath-color: #8b0000;
+            --glow-color: rgba(139, 0, 0, 0.3);
+        }
+
+        /* Темная тема */
+        .dark-theme {
+            --bg-color: #0a0a0a;
+            --text-color: #f0f0f0;
+            --primary-gray: #1a1a1a;
+            --secondary-gray: #2a2a2a;
+            --accent-gray: #757575;
+            --card-bg: #151515;
+            --header-bg: #121212;
+            --footer-bg: #080808;
+            --shadow-color: rgba(0, 0, 0, 0.6);
+            --border-color: #333333;
+            --breath-color: #ff3333;
+            --glow-color: rgba(255, 51, 51, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Улучшенный анимированный фон */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        /* Блестящие частицы */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: var(--breath-color);
+            border-radius: 50%;
+            animation: particleFloat 15s infinite linear;
+            opacity: 0.7;
+            filter: blur(1px);
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Волны дыхания */
+        .breath-wave {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            animation: waveExpand 8s infinite ease-out;
+            box-shadow: 0 0 20px var(--glow-color);
+        }
+
+        @keyframes waveExpand {
+            0% {
+                width: 10px;
+                height: 10px;
+                opacity: 0.8;
+                border-color: var(--breath-color);
+                transform: scale(0.1);
+            }
+            100% {
+                width: 500px;
+                height: 500px;
+                opacity: 0;
+                border-color: transparent;
+                transform: scale(1);
+            }
+        }
+
+        /* Сияющие линии */
+        .shining-line {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--breath-color), transparent);
+            animation: lineShine 4s infinite linear;
+            filter: blur(1px);
+        }
+
+        @keyframes lineShine {
+            0% {
+                width: 0;
+                opacity: 0;
+                transform: translateX(-100%);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                width: 300px;
+                opacity: 0;
+                transform: translateX(100vw);
+            }
+        }
+
+        /* Пульсирующие круги */
+        .pulse-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.5);
+                opacity: 0.6;
+            }
+        }
+
+        /* Вращающиеся символы */
+        .rotating-symbol {
+            position: absolute;
+            font-size: 32px;
+            color: var(--breath-color);
+            opacity: 0.15;
+            animation: rotate 20s infinite linear;
+            text-shadow: 0 0 10px var(--glow-color);
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg) translateX(100px) rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg) translateX(100px) rotate(-360deg);
+            }
+        }
+
+        /* Эффект мерцания */
+        .twinkle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+            box-shadow: 0 0 10px white;
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.1;
+                transform: scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: rgba(0, 0, 0, 0.1);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            animation: logoGlow 3s infinite alternate;
+        }
+
+        @keyframes logoGlow {
+            0% {
+                text-shadow: 0 0 5px var(--glow-color);
+            }
+            100% {
+                text-shadow: 0 0 20px var(--glow-color), 0 0 30px var(--glow-color);
+            }
+        }
+
+        .logo span {
+            color: var(--breath-color);
+            margin-left: 5px;
+        }
+
+        .logo i {
+            color: var(--breath-color);
+            margin-right: 10px;
+            animation: firePulse 2s infinite alternate;
+        }
+
+        @keyframes firePulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+            position: relative;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            padding: 5px 10px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        nav ul li a:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background-color: var(--breath-color);
+            transition: left 0.3s;
+            box-shadow: 0 0 10px var(--breath-color);
+        }
+
+        nav ul li a:hover:before {
+            left: 0;
+        }
+
+        nav ul li a:hover {
+            color: var(--breath-color);
+            text-shadow: 0 0 10px var(--glow-color);
+        }
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            background-color: var(--secondary-gray);
+            border-radius: 50px;
+            padding: 5px;
+            width: 70px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--glow-color);
+        }
+
+        .theme-toggle i {
+            font-size: 1.2rem;
+            padding: 8px;
+            border-radius: 50%;
+            background-color: var(--bg-color);
+            z-index: 2;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle .fa-sun {
+            color: #ff9800;
+        }
+
+        .theme-toggle .fa-moon {
+            color: #333;
+            margin-left: auto;
+        }
+
+        .toggle-indicator {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--breath-color), #ff9800);
+            left: 5px;
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            box-shadow: 0 0 10px var(--glow-color);
+        }
+
+        .dark-theme .toggle-indicator {
+            transform: translateX(35px);
+        }
+
+        .hero {
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 30%, rgba(139, 0, 0, 0.1) 70%);
+            animation: heroPulse 4s infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes heroPulse {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(1.2);
+                opacity: 0.8;
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            color: var(--text-color);
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: titleGlow 3s infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            100% {
+                text-shadow: 0 0 20px var(--glow-color), 0 0 30px var(--glow-color);
+            }
+        }
+
+        .hero h1 span {
+            color: var(--breath-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero h1 span:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--breath-color), transparent);
+            animation: underlineShine 2s infinite;
+        }
+
+        @keyframes underlineShine {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scaleX(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scaleX(1);
+            }
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            color: var(--accent-gray);
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 2.5rem;
+            position: relative;
+            padding-bottom: 20px;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--breath-color), transparent);
+            animation: linePulse 2s infinite;
+        }
+
+        @keyframes linePulse {
+            0%, 100% {
+                width: 100px;
+                opacity: 0.5;
+            }
+            50% {
+                width: 200px;
+                opacity: 1;
+            }
+        }
+
+        .professions {
+            padding: 80px 0;
+            position: relative;
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        .profession-list {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .profession-item {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-left: 8px solid var(--breath-color);
+            box-shadow: 0 10px 30px var(--shadow-color);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            animation: cardAppear 0.6s ease-out both;
+            animation-delay: calc(var(--item-index) * 0.1s);
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .profession-item:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .profession-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px var(--shadow-color), 0 0 30px var(--glow-color);
+        }
+
+        .profession-item:hover:before {
+            left: 100%;
+        }
+
+        .profession-item h3 {
+            color: var(--breath-color);
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .profession-item h3:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--breath-color);
+            transition: width 0.3s;
+        }
+
+        .profession-item:hover h3:after {
+            width: 100%;
+        }
+
+        .rank-system {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .rank-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .rank-category {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 35px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            border: 2px solid transparent;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            animation: scaleIn 0.6s ease-out both;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .rank-category:before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--breath-color), transparent, var(--breath-color));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .rank-category:hover {
+            transform: translateY(-10px);
+            border-color: var(--breath-color);
+            box-shadow: 0 20px 40px var(--shadow-color), 0 0 30px var(--glow-color);
+        }
+
+        .rank-category:hover:before {
+            opacity: 1;
+            animation: borderRotate 3s linear infinite;
+        }
+
+        @keyframes borderRotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .rank-category h3 {
+            color: var(--breath-color);
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 1.8rem;
+            position: relative;
+        }
+
+        .points-system {
+            padding: 80px 0;
+            background-color: var(--primary-gray);
+            border-radius: 30px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .points-system:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--breath-color), #ff9800, var(--breath-color));
+            animation: gradientMove 3s linear infinite;
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+            100% {
+                background-position: 200% 50%;
+            }
+        }
+
+        .points-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .points-category {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 25px var(--shadow-color);
+            transition: all 0.3s;
+            animation: slideInUp 0.6s ease-out both;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .points-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px var(--shadow-color);
+        }
+
+        .points-category h3 {
+            color: var(--breath-color);
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--breath-color);
+            padding-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .points-category h3:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background-color: #ff9800;
+            transition: left 0.3s;
+        }
+
+        .points-category:hover h3:after {
+            left: 0;
+        }
+
+        .points-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--border-color);
+            transition: all 0.3s;
+        }
+
+        .points-item:hover {
+            transform: translateX(10px);
+            border-bottom-color: var(--breath-color);
+        }
+
+        .points-item:last-child {
+            border-bottom: none;
+        }
+
+        .hierarchy {
+            padding: 80px 0;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .hierarchy-list {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px var(--shadow-color);
+            position: relative;
+            overflow: hidden;
+            animation: hierarchyAppear 1s ease-out;
+        }
+
+        @keyframes hierarchyAppear {
+            0% {
+                opacity: 0;
+                transform: perspective(1000px) rotateX(90deg);
+            }
+            100% {
+                opacity: 1;
+                transform: perspective(1000px) rotateX(0deg);
+            }
+        }
+
+        .hierarchy-list:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--breath-color), transparent, var(--breath-color));
+        }
+
+        .rank-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rank-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, rgba(139, 0, 0, 0.1), transparent);
+            transition: width 0.3s;
+            z-index: -1;
+        }
+
+        .rank-item:hover {
+            transform: translateX(10px);
+            background-color: var(--primary-gray);
+        }
+
+        .rank-item:hover:before {
+            width: 100%;
+        }
+
+        .rank-item:hover .rank-number {
+            transform: scale(1.2) rotate(15deg);
+            box-shadow: 0 0 20px var(--glow-color);
+        }
+
+        .rank-item:last-child {
+            border-bottom: none;
+        }
+
+        .rank-number {
+            background: linear-gradient(135deg, var(--breath-color), #a00);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .rank-name {
+            font-size: 1.3rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .rank-item:hover .rank-name {
+            color: var(--breath-color);
+            text-shadow: 0 0 10px var(--glow-color);
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--breath-color), transparent);
+            animation: footerShine 3s infinite;
+        }
+
+        @keyframes footerShine {
+            0%, 100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .footer-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            position: relative;
+            padding: 5px 0;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--breath-color);
+            transition: width 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--breath-color);
+        }
+
+        .footer-links a:hover:after {
+            width: 100%;
+        }
+
+        .copyright {
+            color: var(--accent-gray);
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.9rem;
+            position: relative;
+            padding-top: 20px;
+        }
+
+        .copyright:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-gray), transparent);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            nav ul li {
+                margin: 0;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 25px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .breath-grid, .rank-container, .points-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="light-theme">
+    <!-- Улучшенный анимированный фон -->
+    <div class="background-animation" id="backgroundAnimation"></div>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-fire"></i>
+                    Корпус<span>Демонов</span>
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#professions">Профессии</a></li>
+                        <li><a href="#ranks">Система рангов</a></li>
+                        <li><a href="#points">Система баллов</a></li>
+                        <li><a href="#hierarchy">Иерархия</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="theme-toggle" id="themeToggle">
+                    <div class="toggle-indicator"></div>
+                    <i class="fas fa-sun"></i>
+                    <i class="fas fa-moon"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Корпус <span>Истребителей Демонов</span></h1>
+            <p>Присоединяйтесь к элитному отряду воинов, владеющих техниками дыхания для борьбы с демонами. Освойте стиль, поднимитесь по рангам и станьте защитником человечества.</p>
+        </div>
+    </section>
+
+    <section class="professions" id="professions">
+        <div class="container">
+            <h2 class="section-title">Профессии</h2>
+            <div class="profession-list">
+                <div class="profession-item" style="--item-index: 1">
+                    <h3>Истребитель Демонов</h3>
+                    <p>Основная профессия. Требуется набрать 64 балла на ранге Хиное для получения этого звания.</p>
+                </div>
+                
+                <div class="profession-item" style="--item-index: 2">
+                    <h3>Преемник Дыхания</h3>
+                    <p>Элитная профессия для тех, кто освоил дыхание в совершенстве. Требуется набрать 120 балла на ранге Киное.</p>
+                </div>
+                
+                <div class="profession-item" style="--item-index: 3">
+                    <h3>Выдающийся Истребитель Демонов</h3>
+                    <p>Начальный уровень для всех новобранцев. Требует освоения основных техник и принципов дыхания.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="rank-system" id="ranks">
+        <div class="container">
+            <h2 class="section-title">Система повышения</h2>
+            <div class="rank-container">
+                <div class="rank-category">
+                    <h3>Младший Состав</h3>
+                    <p><strong>Диапазон:</strong> До Каноэ</p>
+                    <p><strong>Баллы для повышения:</strong> 24 баллов</p>
+                    <p>Младшим составом являются истребители до ранга Каноэ. На этом этапе бойцы осваивают основы дыхания и тактики боя.</p>
+                </div>
+                
+                <div class="rank-category">
+                    <h3>Средний Состав</h3>
+                    <p><strong>Диапазон:</strong> Каноэ - Хиноэ</p>
+                    <p><strong>Баллы для повышения:</strong> 30 баллов</p>
+                    <p>Средним составом являются истребители от ранга Каноэ до Хиноэ. Бойцы совершенствуют свои навыки и участвуют в сложных миссиях.</p>
+                </div>
+                
+                <div class="rank-category">
+                    <h3>Старший Состав</h3>
+                    <p><strong>Диапазон:</strong> Хиноэ - Киноэ</p>
+                    <p><strong>Баллы для повышения:</strong> 36 балла</p>
+                    <p>Старшим составом являются истребители от ранга Хиноэ до Киноэ. Элитные бойцы, способные выполнять самые опасные задания.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="points-system" id="points">
+        <div class="container">
+            <h2 class="section-title">Система баллов</h2>
+            <div class="points-grid">
+                <div class="points-category">
+                    <h3>Убийство Демонов</h3>
+                    <div class="points-item">
+                        <span>Убийство демона</span>
+                        <span>1 балл</span>
+                    </div>
+                    <div class="points-item">
+                        <span>Максимум на ранг</span>
+                        <span>12 убийств</span>
+                    </div>
+                </div>
+                
+                <div class="points-category">
+                    <h3>Мероприятия</h3>
+                    <div class="points-item">
+                        <span>Участие в тренировке</span>
+                        <span>от 3 баллов</span>
+                    </div>
+                    <div class="points-item">
+                        <span>Прослушать лекцию</span>
+                        <span>от 3 баллов</span>
+                    </div>
+                    <div class="points-item">
+                        <span>Участие в событиях фракции</span>
+                        <span>от 4 баллов</span>
+                    </div>
+                    <div class="points-item">
+                        <span>Пройти проверку устава</span>
+                        <span>от 3 баллов</span>
+                    </div>
+                </div>
+                
+                <div class="points-category">
+                    <h3>Захват Точек</h3>
+                    <div class="points-item">
+                        <span>Захват точек (4 точек = 2 балла)</span>
+                        <span>4:2 баллов</span>
+                    </div>
+                    <div class="points-item">
+                        <span>Захват важной точки</span>
+                        <span>6 баллов</span>
+                    </div>
+                    <div class="points-item">
+                        <span>Максимум за точки</span>
+                        <span>6 баллов</span>
+                    </div>
+                    <div class="points-item">
+                        <span>Максимум за важные точки</span>
+                        <span>12 баллов</span>
+                    </div>
+                </div>
+                
+                <div class="points-category">
+                    <h3>Выполнение заданий</h3>
+                    <div class="points-item">
+                        <span>Выполнить поручение Семьи Убуяшики</span>
+                        <span>16 баллов</span>
+                    </div>
+                    <div class="points-item">
+                        <span>Выполнить поручение Столпа</span>
+                        <span>4 баллов</span>
+                    </div>
+                    <div class="points-item">
+                        <span>Рекомендация 1 уровня</span>
+                        <span>6 баллов</span>
+                    </div>
+                    <div class="points-item">
+                        <span>Рекомендация 2 уровня</span>
+                        <span>12 баллов</span>
+                    </div>
+                    <div class="points-item">
+                        <span>Рекомендация 3 уровня</span>
+                        <span>24 балла</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="hierarchy" id="hierarchy">
+        <div class="container">
+            <h2 class="section-title">Иерархия Рангов</h2>
+            <div class="hierarchy-list">
+                 <div class="rank-item">
+                    <div class="rank-number">1</div>
+                    <div class="rank-name">Сейто</div>
+                </div>
+                <div class="rank-item">
+                    <div class="rank-number">2</div>
+                    <div class="rank-name">Мидзуното</div>
+                </div>
+                <div class="rank-item">
+                    <div class="rank-number">3</div>
+                    <div class="rank-name">Мидзуноэ</div>
+                </div>
+                <div class="rank-item">
+                    <div class="rank-number">4</div>
+                    <div class="rank-name">Каното</div>
+                </div>
+                <div class="rank-item">
+                    <div class="rank-number">5</div>
+                    <div class="rank-name">Каноэ</div>
+                </div>
+                <div class="rank-item">
+                    <div class="rank-number">6</div>
+                    <div class="rank-name">Цучиното</div>
+                </div>
+                <div class="rank-item">
+                    <div class="rank-number">7</div>
+                    <div class="rank-name">Цучиноэ</div>
+                </div>
+                <div class="rank-item">
+                    <div class="rank-number">8</div>
+                    <div class="rank-name">Хиното</div>
+                </div>
+                <div class="rank-item">
+                    <div class="rank-number">9</div>
+                    <div class="rank-name">Хиноэ</div>
+                </div>
+                <div class="rank-item">
+                    <div class="rank-number">10</div>
+                    <div class="rank-name">Киното</div>
+                </div>
+                <div class="rank-item">
+                    <div class="rank-number">11</div>
+                    <div class="rank-name">Киноэ</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <i class="fas fa-fire"></i>
+                    Корпус<span>Демонов</span>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="#professions">Профессии</a>
+                    <a href="#ranks">Ранги</a>
+                    <a href="#hierarchy">Иерархия</a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2026 Корпус Истребителей Демонов. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Получаем элементы для переключения темы
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const backgroundAnimation = document.getElementById('backgroundAnimation');
+        
+        // Проверяем сохраненную тему в localStorage
+        const savedTheme = localStorage.getItem('theme');
+        
+        // Устанавливаем тему из localStorage или оставляем светлую по умолчанию
+        if (savedTheme === 'dark') {
+            body.classList.add('dark-theme');
+        }
+        
+        // Обработчик клика на переключатель темы
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-theme');
+            
+            // Сохраняем выбранную тему в localStorage
+            if (body.classList.contains('dark-theme')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+            
+            // Добавляем эффект переключения
+            themeToggle.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                themeToggle.style.transform = 'scale(1)';
+            }, 150);
+        });
+        
+        // Плавная прокрутка для якорных ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Создаем сложный анимированный фон
+        document.addEventListener('DOMContentLoaded', function() {
+            // Создаем блестящие частицы
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 4 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = Math.random() * 10 + 10 + 's';
+                particle.style.opacity = Math.random() * 0.5 + 0.3;
+                particle.style.backgroundColor = `rgba(${Math.random() > 0.5 ? '255, 51, 51' : '139, 0, 0'}, ${Math.random() * 0.5 + 0.3})`;
+                backgroundAnimation.appendChild(particle);
+            }
+            
+            // Создаем волны дыхания
+            for (let i = 0; i < 5; i++) {
+                const wave = document.createElement('div');
+                wave.className = 'breath-wave';
+                wave.style.left = Math.random() * 100 + '%';
+                wave.style.top = Math.random() * 100 + '%';
+                wave.style.animationDelay = i * 1.5 + 's';
+                backgroundAnimation.appendChild(wave);
+            }
+            
+            // Создаем сияющие линии
+            for (let i = 0; i < 8; i++) {
+                const line = document.createElement('div');
+                line.className = 'shining-line';
+                line.style.top = Math.random() * 100 + '%';
+                line.style.animationDelay = i * 0.5 + 's';
+                line.style.animationDuration = Math.random() * 3 + 2 + 's';
+                backgroundAnimation.appendChild(line);
+            }
+            
+            // Создаем пульсирующие круги
+            for (let i = 0; i < 6; i++) {
+                const circle = document.createElement('div');
+                circle.className = 'pulse-circle';
+                circle.style.width = Math.random() * 200 + 100 + 'px';
+                circle.style.height = circle.style.width;
+                circle.style.left = Math.random() * 100 + '%';
+                circle.style.top = Math.random() * 100 + '%';
+                circle.style.animationDelay = i * 0.8 + 's';
+                circle.style.opacity = Math.random() * 0.3 + 0.1;
+                backgroundAnimation.appendChild(circle);
+            }
+            
+            // Создаем вращающиеся символы
+            const symbols = ['竈', '炎', '水', '雷', '風', '岩', '蟲', '花', '蛇', '霞', '戀', '獸', '音'];
+            for (let i = 0; i < 10; i++) {
+                const symbol = document.createElement('div');
+                symbol.className = 'rotating-symbol';
+                symbol.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                symbol.style.left = Math.random() * 100 + '%';
+                symbol.style.top = Math.random() * 100 + '%';
+                symbol.style.animationDelay = i * 2 + 's';
+                symbol.style.fontSize = Math.random() * 24 + 20 + 'px';
+                symbol.style.opacity = Math.random() * 0.1 + 0.05;
+                backgroundAnimation.appendChild(symbol);
+            }
+            
+            // Создаем мерцающие звезды
+            for (let i = 0; i < 30; i++) {
+                const star = document.createElement('div');
+                star.className = 'twinkle';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                star.style.animationDuration = Math.random() * 2 + 1 + 's';
+                backgroundAnimation.appendChild(star);
+            }
+            
+            // Анимация появления элементов при прокрутке
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            // Наблюдаем за анимируемыми элементами
+            document.querySelectorAll('.profession-item, .rank-category, .points-category').forEach(el => {
+                el.style.animationPlayState = 'paused';
+                observer.observe(el);
+            });
+        });
+        
+        // Эффект параллакса для фона
+        window.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            const particles = document.querySelectorAll('.particle');
+            particles.forEach((particle, index) => {
+                const speed = (index % 5 + 1) * 0.5;
+                const moveX = (x - 0.5) * 20 * speed;
+                const moveY = (y - 0.5) * 20 * speed;
+                
+                particle.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            });
+        });
+        
+        // Эффект при наведении на карточки профессий
+        document.querySelectorAll('.profession-item').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.style.zIndex = '10';
+            });
+            
+            item.addEventListener('mouseleave', () => {
+                setTimeout(() => {
+                    item.style.zIndex = '1';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
